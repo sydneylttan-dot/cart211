@@ -1,12 +1,25 @@
 <script>
     const ads = Number(sessionStorage.getItem("adCount")) || 0;
+
+    const g = Number(sessionStorage.getItem("gCount")) || 0;
+    const m = Number(sessionStorage.getItem("mCount")) || 0;
+    const d = Number(sessionStorage.getItem("dCount")) || 0;
+    const w = Number(sessionStorage.getItem("wCount")) || 0;
+
     const quiz = Number(sessionStorage.getItem("quizCount")) || 0;
+
+    // if (ads > 0) {
+    //     window.location.href = "good-ending-a.html";
+    // } else {
+    //     window.location.href = "bad-ending-page.html";
+    // }
 
     if (ads > 0) {
         window.location.href = "good-ending-a.html";
     } else {
         window.location.href = "bad-ending-page.html";
     }
+
 </script>
 
 <!-- replace ads with different personality counters -->

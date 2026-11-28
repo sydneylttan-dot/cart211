@@ -82,8 +82,9 @@ article a {
 article button {
     aspect-ratio: auto;
     margin-bottom: 4em;
-    background: none;
-    width: 250px;
+    background: white;
+    width: 300px;
+    height: 100px;
     padding: 20px 0;
     box-sizing: border-box;
     position: relative;
@@ -92,6 +93,7 @@ article button {
     align-self: center;
     justify-self: center;
     border-radius: 25px;
+
 
 }
 
@@ -133,7 +135,7 @@ p {
 .adH {
     position: fixed;
     bottom: 0;
-    width: 60%;
+    width: 700px;
     margin: 0;
     text-align: center;
     z-index: 10;
@@ -141,7 +143,7 @@ p {
 }
 
 .adH img {
-    width: 100%;
+    width: 700px;
     aspect-ratio: auto;
     justify-self: center;
 }
@@ -154,12 +156,14 @@ p {
     text-align: right;
     position: fixed;
     right: 0;
-    top: 25%;
+    top: 30%;
+    height: 600px;
 }
 
 .adV img {
     aspect-ratio: auto;
-    width: 40%;
+    height: 600px;
+    /* width: 40%; */
 }
 
 .adV:hover {

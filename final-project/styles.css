@@ -47,6 +47,17 @@ nav a:hover {
     object-fit: cover;
     box-sizing: border-box;
     display: block;
+    top: 0;
+    left: 0;
+    height: 100%;
+}
+
+.logo img {
+    width: 100px;
+    height: auto;
+    object-fit: cover;
+    box-sizing: border-box;
+    display: block;
 }
 
 #wrapper {
@@ -61,7 +72,7 @@ nav a:hover {
 }
 
 .biglogo img {
-    width: 100px;
+    width: 200px;
 }
 
 
@@ -207,6 +218,23 @@ p {
 }
 
 .adS:hover {
+    cursor: pointer;
+}
+
+.adTL {
+    position: fixed;
+    top: 120px;
+    left: 0;
+    width: 400px;
+}
+
+.adTL img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.adTL:hover {
     cursor: pointer;
 }
 
@@ -400,6 +428,8 @@ p {
 
 .personality-description {
     font-size: 20px;
+    justify-content: center;
+    text-align: justify;
 }
 
 /* ------------------------------------------------------- */
@@ -472,5 +502,42 @@ p {
 }
 
 .non-magic-button:hover {
+    cursor: pointer;
+}
+
+.result-im {
+    width: 600px;
+    height: auto;
+    margin-top: 100px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    box-sizing: border-box;
+    display: block;
+    justify-self: center;
+    margin-bottom: 100px;
+}
+
+.retake-after-end {
+    aspect-ratio: auto;
+    margin-top: 4em;
+    background: none;
+    width: 250px;
+    padding: 20px 0;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 10;
+    display: block;
+    align-self: center;
+    justify-self: center;
+    border-radius: 25px;
+}
+
+.retake-after-end a {
+    text-decoration: none;
+    color: black;
+    font-size: 2em;
+}
+
+.retake-after-end:hover {
     cursor: pointer;
 }

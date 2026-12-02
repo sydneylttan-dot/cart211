@@ -172,7 +172,7 @@ p {
 .adH {
     position: fixed;
     bottom: 0;
-    width: 700px;
+    width: 750px;
     margin: 0;
     text-align: center;
     z-index: 10;
@@ -180,7 +180,7 @@ p {
 }
 
 .adH img {
-    width: 700px;
+    width: 750px;
     aspect-ratio: auto;
     justify-self: center;
 }
@@ -214,7 +214,7 @@ p {
 
 .adS img {
     object-fit: cover;
-    width: 50%;
+    width: 300px;
 }
 
 .adS:hover {
@@ -540,4 +540,269 @@ p {
 
 .retake-after-end:hover {
     cursor: pointer;
+}
+
+/* HIDE THE HAMBURGER MENU BY DEFAULT ON DESKTOP */
+.hamburger-menu {
+    display: none;
+    /* THE MOBILE MEDIA QUERY WILL DISPLAY IT */
+    align-items: center;
+    justify-content: center;
+}
+
+.hamburger-menu button {
+    background: none;
+    border: none;
+    font-size: 2em;
+    color: gray;
+}
+
+.hamburger-menu button .fa-bars {
+    cursor: pointer;
+}
+
+/* HIDE THE CLOSE BUTTON BY DEFAULT */
+.close-menu {
+    display: none;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1024px) {
+    .hamburger-menu {
+        display: flex;
+        align-items: center;
+    }
+
+    .menu1 a,
+    .menu1 a:hover {
+        text-decoration: none;
+        color: #edebe4;
+        background-color: transparent;
+    }
+
+    /* HIDE THE MENU UNTIL IT IS OPENED */
+    .menu1 {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        flex-direction: column;
+        /* STACK MENU LINKS VERTICALLY */
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+
+    .menu1 a {
+        padding: 20px;
+    }
+
+    /* DISPLAY THE CLOSE-MENU BUTTON */
+    .close-menu {
+        display: block;
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 2em;
+        color: #edebe4;
+    }
+
+    .hamburger-menu {
+        display: block;
+    }
+
+    .menu-deployed {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100vh;
+        /* 100% OF THE VIEWPORT HEIGHT */
+        position: fixed;
+        /* KEEP THE MENU IN PLACE WHILE SCROLLING */
+        top: 0;
+        left: 0;
+        background-color: #28282b;
+        z-index: 1000;
+        padding-top: 50px;
+    }
+
+    .menu1 .active {
+        color: #111111
+    }
+
+    /* REMOVE ANY GRID COLUMN PLACEMENT FROM THE HAMBURGER */
+    .hamburger-menu {
+        grid-column: auto;
+        /* LET THE BROWSER POSITION IT AUTOMATICALLY IN A GRID */
+    }
+
+    button {
+        border-width: 0px;
+        background-color: #28282b;
+    }
+
+    nav {
+        margin: 0 auto;
+        margin-bottom: 50px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 20px;
+        line-height: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        border-bottom: 4px solid black;
+        background: black;
+        z-index: 1000;
+        color: white;
+        position: fixed;
+        left: 0;
+    }
+
+    h1 {
+        margin-top: 50px;
+    }
+
+    nav a {
+        color: white;
+    }
+
+    /* MOBILE CONTENT WRAPPER */
+    #wrapper {
+        margin-top: 500px;
+        position: relative;
+        width: 90%;
+        margin: 0 auto;
+        float: none;
+        /* PREVENT THE WRAPPER FROM FLOATING TO ONE SIDE */
+        padding-top: 80px;
+    }
+
+    footer {
+        margin-top: 40px;
+        font-size: 12px;
+    }
+
+    /* TWO COLUMN MOBLE MAGE GRID */
+
+    .pict {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        grid-auto-flow: row;
+        align-items: start;
+    }
+
+    /* RESET DESKTOP POS AND CONSTRAIN EACH GRID ITEM, THE SPECIAL CHARACTER ^ IS CALLED A CARET. IN CSS, WHEN USED INSIDE AN ATTRIBUTE SELECTOR, IT MEANS "start with", ^= MEANS THE ATTRIBUTE VALUE MUST START WITH THE SPECIFIED TEXT */
+
+    .pict figure,
+    .pict [class^='im'] {
+        grid-column: auto;
+        grid-row: auto;
+
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* MAKE IMAGES FIT INSIDE THEIR COLUMNS */
+    .pict img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        box-sizing: border-box;
+    }
+
+    /* PREVENT HOVER EFFECTS FROM CREATING HORIZONTAL OVERFLOW */
+    .pict figure:hover img,
+    .pict .im:hover {
+        transform: none;
+    }
+
+    /* KEEP HOVER TEXT INSIDE THE IMAGE */
+    .pict .hover-text {
+        max-width: calc(100% - 20%);
+        box-sizing: border-box;
+        white-space: normal;
+    }
+
+    @media(max-width: 600px) {
+        .pict {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 5px;
+        }
+    }
+
+    /* MOBILE STORY LAYOUT */
+
+    .left_stories {
+        grid-column: 1 / 3;
+        margin: 0;
+        padding: 0;
+    }
+
+    .stories {
+        grid-column: 1 / 3;
+        margin: 0;
+        padding: 0;
+        font-size: 1.2em;
+        line-height: 1.5em;
+    }
+
+    /* MOBILE BOOK GRID */
+    .books {
+        grid-template-columns: auto auto;
+        gap: 16px;
+    }
+
+    /* .sticky {
+        position: sticky;
+        top: 0;
+    } */
+
+    h1 {
+        margin-top: 2em;
+    }
+
+}
+
+@media (max-width: 600px) {
+    .personalities-display {
+        grid-template-columns: 1fr;
+        /* one column */
+    }
+
+    .im1,
+    .im2,
+    .im3,
+    .im4 {
+        grid-column: 1 / -1;
+        /* take the full width */
+        grid-row: auto;
+        /* let rows flow one after another */
+    }
+
+    .im {
+        margin-top: 40px;
+        /* optional: 100px is a lot on a phone */
+    }
 }

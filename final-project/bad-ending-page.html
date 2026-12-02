@@ -7,6 +7,8 @@
     <title>CART 211 - Final Project</title>
 
     <link rel="stylesheet" href="styles.css">
+    <!-- THE SOCIAL MEDIA ICONS AND HAMBURGER MENU THIS LIBRARY -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <link rel="icon" href="assets/logo.png" type="image/x-icon">
 </head>
@@ -22,11 +24,24 @@
                 </div>
 
                 <div class="menu1">
+                    <!-- THE X BUTTON CLOSES THE MOBILE NAVIGATION -->
+                    <button type="button" class="close-menu" aria-label="Close Navigation Menu">
+                        &times;
+                    </button>
                     <a href="index.html" class="menuI"> TEST </a>
                     <hr>
                     <a href="personality-types.html" class="menuI"> PERSONALITY TYPES </a>
                     <hr>
                     <a href="about.html" class="menuI"> ABOUT </a>
+                </div>
+                <!-- HAMBURGER BUTTONL DISPLAYED ON MOBILE AND TABLET SCREENS -->
+                <div class="hamburger-menu">
+                    <button type="button" aria-label="Open Navigation Menu">
+                        <!-- FONT AWESOME DISPLAYS THE THREE HORIZONTAL MENU LINES -->
+                        <span class="fa fa-bars" aria-hidden="true">
+
+                        </span>
+                    </button>
                 </div>
 
             </nav>
@@ -50,6 +65,32 @@
     </div>
 
     <script src="tracker.js"></script>
+
+    <script>
+        // WAIT UNTIL THE HTML DOCUMENT HAS FINISHED LOADING
+        // HTMLThis ENSURES THE BUTTONS EXIST BEFORE JS TRIES TO SELECT THEM
+        document.addEventListener('DOMContentLoaded', () => {
+
+            //FIND THE HAMBURGER BUTTON INSIDE THE MOBIE MENU CONTAINER
+            const hamburgerButton = document.querySelector('.hamburger-menu button');
+
+            //FIND THE X BUTTON USED TO CLOSE THE NAVIGATION MENU
+            const closeButton = document.querySelector('.close-menu');
+
+            //FIND THE CONTAINER HOLDING THE NAVIGATION LINKS
+            const menu1 = document.querySelector('.menu1');
+
+            //WHEN THE HAMBURGER BUTTON IS CLICKED, ADD THE CLASS "menu-deployed" TO THE NAVIGATION MENU. THEN THE CSS USES THIS CLASS TO MAKE THE MENU VISIBLE
+            hamburgerButton.addEventListener('click', () => {
+                menu1.classList.add('menu-deployed');
+            })
+
+            //WHEN THE X BUTTON IS CLICKED, REMOVE "menu-deployed" SO THAT THE MENU CLOSES
+            closeButton.addEventListener('click', () => {
+                menu1.classList.remove('menu-deployed')
+            });
+        });
+    </script>
 
 
 </body>
